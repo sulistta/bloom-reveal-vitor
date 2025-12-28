@@ -8,7 +8,6 @@ import headshotReveal from '@/assets/headshot-reveal.png';
 const Index = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [parallaxOffset, setParallaxOffset] = useState({ x: 0, y: 0 });
-  const [isHoveringBlob, setIsHoveringBlob] = useState(false);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     setMousePosition({ x: e.clientX, y: e.clientY });
@@ -21,30 +20,10 @@ const Index = () => {
     const offsetY = (e.clientY - centerY) / centerY * -15;
     
     setParallaxOffset({ x: offsetX, y: offsetY });
-
-    // Check if blob is hovering over text elements
-    const blobRadius = 140;
-    const textElements = document.querySelectorAll('[data-invertible]');
-    
-    textElements.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      const elCenterX = rect.left + rect.width / 2;
-      const elCenterY = rect.top + rect.height / 2;
-      
-      const distance = Math.sqrt(
-        Math.pow(e.clientX - elCenterX, 2) + Math.pow(e.clientY - elCenterY, 2)
-      );
-
-      if (distance < blobRadius + Math.max(rect.width, rect.height) / 2) {
-        el.classList.add('text-inverted');
-      } else {
-        el.classList.remove('text-inverted');
-      }
-    });
   }, []);
 
   useEffect(() => {
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [handleMouseMove]);
 
