@@ -55,8 +55,7 @@ const Index = () => {
           data-invertible
           className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.9] tracking-tight text-foreground transition-colors duration-300"
         >
-          <span className="block">Vítor</span>
-          <span className="block">Ferraz</span>
+          Vítor
         </h1>
       </div>
 
